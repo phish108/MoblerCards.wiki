@@ -138,6 +138,48 @@ This page lists all app related signals by Model and explains their purpose.
 
   The content broker has finished cleaning up server related data
 
+* **CONTENT_SERVER_FAILURE**
+
+  _Parameter_: ServerID 
+
+  _Description_
+
+  The ServerID responded inappropriately to our request (500).
+
+* **CONTENT_TOKEN_REJECTED**
+
+  _Parameter_: ServerID 
+
+  _Description_
+
+  The ServerID rejected the Token. THE LMSModel needs take appropriate responses  
+
+* **CONTENT_ACCESS_FORBIDDEN**
+
+  _Parameter_: ServerID 
+
+  _Description_
+
+  The ServerID accepts the token but refuses to serve the request. 
+
+* **CONTENT_COURSELIST_UPDATED**
+
+  _Parameter_: ServerID 
+
+  _Description_
+
+  The ServerID provided a course list. This is triggered AFTER the content broker filtered the courses without appropriate content, but BEFORE fetching the content itself. 
+
+  This Signal is also triggered if the content broker updates the course list (e.g. when courses become unavailable). 
+
+* **CONTENT_COURSE_UPDATED**
+
+  _Parameter_: ServerID, CourseID
+
+  _Description_
+
+  The content for CourseID on ServerID has been updated. This Signal is triggered whenever something changes in the course.
+  
 ## LearningRecordStore
 
 * **LRS_LOGOUT_READY** 
@@ -147,3 +189,8 @@ This page lists all app related signals by Model and explains their purpose.
   _Description_
 
   The LRS has synchronised all remaining data with the backend. 
+
+* **LRS_COURSE_UPDATED**
+
+  (UNUSED) - this Signal is triggered whenever new learning records for a course arrive. 
+
