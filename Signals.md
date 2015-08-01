@@ -8,27 +8,142 @@ This page lists all app related signals by Model and explains their purpose.
 
 ### LMSModel
 
-* LMS_INVALID           - Parameter: ServerURL - The ServerURL does not deliver a valid RSD.
-* LMS_AVAILABLE         - Parameter: ServerID  - The ServerID is available for requests.
-* LMS_UNAVAILABLE       - Parameter: ServerID  - The ServerID is unavailable for requests.
-* LMS_DEVICE_READY      - Parameter: ServerID  - The ServerID provided a Request Token 
-* LMS_DEVICE_NOTALLOWED - Parameter: ServerID  - The ServerID rejects a Request Token
+* **LMS_INVALID**     
+      
+  _Parameter_: ServerURL
+ 
+  _Description_
+
+  The ServerURL does not deliver a valid RSD.
+
+* **LMS_AVAILABLE**   
+      
+  _Parameter_: ServerID 
+ 
+  _Description_
+
+  The ServerID is available for requests.
+
+* **LMS_UNAVAILABLE**       
+
+  _Parameter_: ServerID  
+
+  _Description_
+
+  The ServerID is unavailable for requests.
+
+* **LMS_DEVICE_READY**      
+
+  _Parameter_: ServerID  
+
+  The ServerID provided a Request Token 
+
+* **LMS_DEVICE_NOTALLOWED** 
+
+  _Parameter_: ServerID  
+
+  _Description_
+
+  The ServerID rejects a Request Token
 
 ### UserModel
 
-* ID_AUTHENTICATION_OK       - Parameter: ServerID  - The ServerID accepted the provided user credentials
-* ID_AUTHENTICATION_FAILED   - Parameter: ServerID  - The ServerID rejected the user credentials
-* ID_AUTHENTICATION_REJECTED - Parameter: ServerID  - The ServerID refuses to authenticate users
-* ID_LOGOUT_REQUESTED        - Parameter: ServerID  - The user wishes to disconnect from the ServerID
+* **ID_AUTHENTICATION_OK**     
+  
+  _Parameter_: ServerID
 
-ID_LOGOUT_REQUESTED is used to signal the last opportunity for the other models synchronising data with the backend. 
-The actual logout will continue if the other models respond with *_LOGOUT_READY
+  _Description_
+
+  The ServerID accepted the provided user credentials
+
+* **ID_AUTHENTICATION_FAILED**   
+
+  _Parameter_: ServerID
+
+  _Description_
+
+  The ServerID rejected the user credentials
+
+* **ID_AUTHENTICATION_REJECTED**
+
+  _Parameter_: ServerID 
+
+  _Description_
+
+  The ServerID refuses to authenticate users
+
+* **ID_TOKEN_REJECTED**
+
+  _Parameter_: ServerID
+
+  _Description_
+
+  The ServerID rejects the provided Request or Access Token. The LMSModel needs to handle token updates appropriately. 
+
+* **ID_CONNECTION_FAILURE**
+ 
+  _Parameter_: ServerID
+
+  _Description_
+
+  The connection to the server has been interrupted. 
+
+* **ID_LOGOUT_REQUESTED**   
+     
+  _Parameter_: ServerID  
+
+  _Description_
+
+  The user wishes to disconnect from the ServerID. _ID_LOGOUT_REQUESTED_ is used to signal the last opportunity for the other models synchronising data with the backend. The actual logout will continue if the other models respond with *_LOGOUT_READY
+
+* **ID_LOGOUT_OK**
+
+  _Parameter_: ServerID
+
+  _Description_
+
+  A logout request has been completed and all tokens were removed.
+
+* **ID_SERVER_UNAVAILABLE**
+
+  _Parameter_: ServerID
+
+  _Description_
+
+  The server is temporarily unavailable. 
+
+* **ID_SERVER_FAILURE** 
+
+  _Parameter_: ServerID
+  
+  _Description_
+
+  The server failed inappropriately to respond to authentication the request (either 500 or 404)
+
+* **ID_PROFILE_OK**
+
+  _Parameter_: ServerID
+
+  _Description_
+
+  The user profile at ServerID has been updated.
 
 ## ContentBroker
 
-* CONTENT_LOGOUT_READY - Parameter: ServerID - The content broker has finished cleaning up server related data
+* **CONTENT_LOGOUT_READY** 
+
+  _Parameter_: ServerID 
+
+  _Description_
+
+  The content broker has finished cleaning up server related data
 
 ## LearningRecordStore
 
-* LRS_LOGOUT_READY - Parameter: ServerID - The LRS has synchronised all remaining data with the backend. 
+* **LRS_LOGOUT_READY** 
 
+  _Parameter_: ServerID
+
+  _Description_
+
+  The LRS has synchronised all remaining data with the backend. 
