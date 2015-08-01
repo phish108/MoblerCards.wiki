@@ -190,14 +190,6 @@ This page lists all app related signals by Model and explains their purpose.
 
   The LRS has synchronised all remaining data with the backend. 
 
-* **LRS_COURSE_UPDATED**
-
-  _Parameter_: ServerID, CourseID
-
-  _Description_
-
-  (UNUSED) - This Signal is triggered whenever new learning records for the CourseID on ServerID arrive. 
-
 * **LRS_BADGE_ACHIEVED**
   
   _Parameter_: ServerID, CourseID
@@ -205,3 +197,11 @@ This page lists all app related signals by Model and explains their purpose.
   _Description_
 
   (UNUSED) - This Signal is triggered whenever a new Badge is issued. 
+
+* **LRS_CALCULATION_DONE** 
+ 
+  _Parameter_: ServerID, CourseID
+
+  _Description_
+
+  This signal informations the entire system that the LRS calculations are done. This is ONLY used for delayed transitions to the statistics view and will be used be changed to a Promised call. 
