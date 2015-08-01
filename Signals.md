@@ -192,5 +192,16 @@ This page lists all app related signals by Model and explains their purpose.
 
 * **LRS_COURSE_UPDATED**
 
-  (UNUSED) - this Signal is triggered whenever new learning records for a course arrive. 
+  _Parameter_: ServerID, CourseID
 
+  _Description_
+
+  (UNUSED) - This Signal is triggered whenever new learning records for the CourseID on ServerID arrive. 
+
+* **LRS_BADGE_ACHIEVED**
+  
+  _Parameter_: ServerID, CourseID
+
+  _Description_
+
+  (UNUSED) - This Signal is triggered whenever a new Badge is issued. 
