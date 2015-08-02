@@ -22,7 +22,7 @@ This page lists all app related signals by Model and explains their purpose.
  
   _Description_
 
-  The ServerID is available for requests.
+  The ServerID is available for requests. This is called if the ServerID returns a valid RSD.
 
 * **LMS_UNAVAILABLE**       
 
