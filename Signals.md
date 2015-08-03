@@ -4,6 +4,16 @@ MoblerCards uses Signals to inform the Models and Views on the result of asynchr
 
 This page lists all app related signals by Model and explains their purpose. 
 
+## Controller (index.js)
+
+* **APP_READY**
+
+  _Parameter_: none
+
+  _Description_
+
+  The controller triggers the APP_READY signal after all models and views were properly initialised. 
+
 ## IdentityProvider
 
 ### LMSModel
