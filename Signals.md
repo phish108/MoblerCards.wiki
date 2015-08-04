@@ -189,6 +189,14 @@ This page lists all app related signals by Model and explains their purpose.
   _Description_
 
   The content for CourseID on ServerID has been updated. This Signal is triggered whenever something changes in the course.
+
+* **CONTENT_QUESTION_READY**
+
+  _Parameter_: none
+
+  _Description_
+
+  The next question has been calculated.
   
 ## LearningRecordStore
 
